@@ -1,6 +1,11 @@
-# Solární studio Sluníčko – návrhy webu
+# Solární studio Sluníčko – testovací prostředí
 
-Testovací náhledy čtyř variant nového webu: https://slunicko.gratzer.cz
+https://slunicko.gratzer.cz – kopie ostrého webu studioslunicko.cz před nasazením
+(neindexuje se, bez Google Analytics, formulář Radotín nic neukládá).
 
-Zdroj (texty, ceny, šablony) je v repozitáři `solarni_studio`, složka `web/navrhy/` (`build.py`).
-Sem se nahrává jen sestavený výstup. Neindexuje se (noindex + robots.txt).
+Zdroj je v repozitáři `solarni_studio` (`web/navrhy/`). Sestavení a nahrání sem:
+
+    python3 web/navrhy/build.py
+    python3 web/navrhy/test_prostredi.py --sync /cesta/k/slunicko-test
+
+Složka `rozcestnik/` (návrhy rozcestníku Kamýk × Radotín) se při nahrání zachovává, nikde na ni neodkazujeme.
