@@ -615,14 +615,24 @@ section.arts{background:#fff}@media (max-width:860px){section.arts{background:#f
 </head>
 <body>
 <div style="background:#E8433A;color:#fff;text-align:center;font:700 13px/1.4 Carlito,Arial,sans-serif;padding:5px 12px;position:relative;z-index:70">Testovací prostředí – ostrý web je <a href="https://www.studioslunicko.cz/" style="color:#fff">studioslunicko.cz</a></div>
-<a class="rad-banner" href="radotin/"><span class="rb-tag">Novinka</span><span class="rb-t">Brzy otevíráme i v Radotíně</span><span class="rb-u">dejte si poslat zprávu →</span></a>
-<style>.rad-banner{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;background:#1C1A1B;color:#fff;padding:9px 16px;font:700 15px/1.3 'Carlito',sans-serif;text-decoration:none;position:relative;z-index:60}
+<div class="rad-banner"><a class="rb-item is-on" href="clanky/darkovy-poukaz.html" data-do="2026-12-24"><span class="rb-tag">Novinka</span><span class="rb-t">🎁 Vánoční dárkové poukazy</span><span class="rb-u">1 000 · 2 500 · 4 000 Kč →</span></a><a class="rb-item" href="radotin/"><span class="rb-tag">Novinka</span><span class="rb-t">Brzy otevíráme i v Radotíně</span><span class="rb-u">dejte si poslat zprávu →</span></a></div>
+<style>.rad-banner{display:grid;background:#1C1A1B;position:relative;z-index:60}
+.rb-item{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;color:#fff;padding:9px 16px;font:700 15px/1.3 'Carlito',sans-serif;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.rb-item.is-on{opacity:1;visibility:visible}
 .rb-tag{background:#FFC20E;color:#1C1A1B;border-radius:6px;padding:2px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .rb-u{color:#FFC20E;text-decoration:underline;text-underline-offset:3px}
-@media (hover:hover){.rad-banner:hover .rb-u{text-decoration-thickness:2px}}
-@media (max-width:600px){.rad-banner{flex-wrap:nowrap;white-space:nowrap;gap:8px;font-size:14px;padding:8px 12px}
+@media (hover:hover){.rb-item:hover .rb-u{text-decoration-thickness:2px}}
+@media (prefers-reduced-motion:reduce){.rb-item{transition:none}}
+@media (max-width:600px){.rb-item{flex-wrap:nowrap;white-space:nowrap;gap:8px;font-size:14px;padding:8px 12px}
 .rb-u{display:none}.rb-t{overflow:hidden;text-overflow:ellipsis}.rb-t::after{content:" →";color:#FFC20E}}
 @media (max-width:350px){.rb-tag{display:none}}</style>
+<script>(function(){var b=document.querySelector('.rad-banner');if(!b)return;
+var t=new Date(),d=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+var it=[].slice.call(b.querySelectorAll('.rb-item')).filter(function(a){var k=a.getAttribute('data-do');if(k&&d>k){a.parentNode.removeChild(a);return false}return true});
+if(!it.length)return;it.forEach(function(a,i){a.classList.toggle('is-on',i===0)});if(it.length<2)return;
+var i=0,p=false;b.addEventListener('mouseenter',function(){p=true});b.addEventListener('mouseleave',function(){p=false});
+b.addEventListener('focusin',function(){p=true});b.addEventListener('focusout',function(){p=false});
+setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-on');i=(i+1)%it.length;it[i].classList.add('is-on')},5000)})();</script>
 
 <header class="site-header" id="top">
   <div class="wrap header-in">
