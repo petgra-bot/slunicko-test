@@ -136,12 +136,20 @@ p{margin:0 0 1em}
 .zv-in{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:42px;padding-block:6px}
 .zv-in strong{color:#FFD23F}
 .zv-in button{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:6px}
-.ob-zv{font-weight:700;background:#FFD23F;color:#1C1A1B;border-radius:6px;padding:2px 8px;text-decoration:none}
-.zv-table{width:100%;border-collapse:collapse;margin-top:6px}
-.zv-table caption{text-align:left;font-weight:700;padding:8px 4px 2px;color:#C2410C}
-.zv-table td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.zv-table td:last-child{text-align:right;font-weight:700}
-.zv-table tr.today td{font-weight:800}
+.openbar .ob-zv{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:#FFC20E;color:#1C1A1B;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;flex:none}
+.openbar .ob-zv::after{content:"";position:absolute;inset:-10px -4px}
+.ob-zv-s{display:none}
+@media (max-width:760px){.openbar-in{flex-wrap:nowrap;justify-content:space-between;gap:12px}
+ .ob-state{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ob-zv-l{display:none}.ob-zv-s{display:inline}}
+.zv-table{width:100%;border-collapse:collapse;margin-top:18px}
+.zv-table caption{display:flex;align-items:center;gap:8px;padding:0 4px 8px;font:600 14px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#1C1A1B}
+.zv-table caption::before{content:"";width:16px;height:3px;border-radius:2px;background:#FFC20E}
+.zv-table td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.zv-table td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.zv-table small{display:block;font-size:14px;line-height:1.3;opacity:.7;font-weight:400}
+.zv-table .is-closed{color:#A3243B}
+.hours tr:last-child td{border-bottom:0}
+.hours tr.today td{font-weight:700;background:rgba(255,194,14,.28)}
 .perks{padding:28px 0;border-bottom:1px solid var(--line)}
 .perks-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .perk{display:flex;gap:12px;align-items:center}
@@ -456,7 +464,7 @@ html{scroll-padding-top:124px}
 .fb-link::after{content:"";position:absolute;inset:-5px}
 .link-arrow,.ai-head .link-arrow{display:inline-block;padding:10px 0}
 .site-footer a{display:inline-block;padding:10px 2px;margin:-10px 0}
-.ob-where,.ob-zv{padding:8px 0}
+.ob-where{padding:8px 0}
 .h-phone a{display:inline-block;padding:8px 0}
 .contact-phone a{display:inline-block;padding:4px 0}
 /* 5: čitelnost textu přes fotku na mobilu */
@@ -615,7 +623,7 @@ section.arts{background:#fff}@media (max-width:860px){section.arts{background:#f
 </head>
 <body>
 <div style="background:#E8433A;color:#fff;text-align:center;font:700 13px/1.4 Carlito,Arial,sans-serif;padding:5px 12px;position:relative;z-index:70">Testovací prostředí – ostrý web je <a href="https://www.studioslunicko.cz/" style="color:#fff">studioslunicko.cz</a></div>
-<div class="rad-banner"><a class="rb-item is-on" href="clanky/vanocni-oteviraci-doba.html" data-do="2027-01-01"><span class="rb-tag">Novinka</span><span class="rb-t">🎄 Vánoční otevírací doba</span><span class="rb-u">24.–25. 12. a 1. 1. zavřeno →</span></a><a class="rb-item" href="clanky/darkovy-poukaz.html" data-do="2026-12-24"><span class="rb-tag">Novinka</span><span class="rb-t">🎁 Vánoční dárkové poukazy</span><span class="rb-u">1 000 · 2 500 · 4 000 Kč →</span></a><a class="rb-item" href="radotin/"><span class="rb-tag">Novinka</span><span class="rb-t">Brzy otevíráme i v Radotíně</span><span class="rb-u">dejte si poslat zprávu →</span></a></div>
+<div class="rad-banner"><a class="rb-item is-on" href="clanky/darkovy-poukaz.html" data-do="2026-12-24"><span class="rb-tag">Novinka</span><span class="rb-t">🎁 Vánoční dárkové poukazy</span><span class="rb-u">1 000 · 2 500 · 4 000 Kč →</span></a><a class="rb-item" href="radotin/"><span class="rb-tag">Novinka</span><span class="rb-t">Brzy otevíráme i v Radotíně</span><span class="rb-u">dejte si poslat zprávu →</span></a></div>
 <style>.rad-banner{display:grid;background:#1C1A1B;position:relative;z-index:60}
 .rb-item{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;color:#fff;padding:9px 16px;font:700 15px/1.3 'Carlito',sans-serif;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 .rb-item.is-on{opacity:1;visibility:visible}
@@ -852,7 +860,7 @@ setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-o
 <p class="foot-privacy" style="margin:12px 0 0;font-size:14px;opacity:.8;text-align:center"><a href="ochrana-osobnich-udaju.html" style="color:inherit">Ochrana osobních údajů</a></p></footer>
 <a class="fab-call" href="tel:+420720345340" aria-label="Zavolat do studia"><img class="ico-s" src="assets/icons/linka/telefon-maly.svg" width="22" height="22" alt=""></a>
 
-<script>window.SLUNICKO_ZVLASTNI=[{"den": "2026-12-24", "od": null, "do": null, "nazev": "Štědrý den"}, {"den": "2026-12-25", "od": null, "do": null, "nazev": "1. svátek vánoční"}, {"den": "2026-12-26", "od": "12:00", "do": "20:00", "nazev": "2. svátek vánoční"}, {"den": "2026-12-31", "od": "09:00", "do": "15:00", "nazev": "Silvestr"}, {"den": "2027-01-01", "od": null, "do": null, "nazev": "Nový rok"}];window.SLUNICKO_ZV_NAZEV="Vánoční otevírací doba";</script>
+<script>window.SLUNICKO_ZVLASTNI=[{"den": "2026-12-24", "od": null, "do": null, "nazev": "Štědrý den"}, {"den": "2026-12-25", "od": null, "do": null, "nazev": "1. svátek vánoční"}, {"den": "2026-12-26", "od": "12:00", "do": "20:00", "nazev": "2. svátek vánoční"}, {"den": "2026-12-31", "od": "09:00", "do": "15:00", "nazev": "Silvestr"}, {"den": "2027-01-01", "od": null, "do": null, "nazev": "Nový rok"}];window.SLUNICKO_ZV_NAZEV="Vánoční otevírací doba";window.SLUNICKO_ZV_KRATCE="Vánoce";</script>
 
 <script>
 (function(){
@@ -906,10 +914,10 @@ setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-o
       el.querySelector('[data-zv-text]').textContent=txt;el.hidden=false;
       el.querySelector('button').addEventListener('click',function(){el.hidden=true;try{localStorage.setItem(k,'1');}catch(e){}});});
     var NZ=window.SLUNICKO_ZV_NAZEV||'Sváteční otevírací doba';
-    document.querySelectorAll('[data-zv-chip]').forEach(function(el){el.textContent=NZ+' →';el.hidden=false;});
+    document.querySelectorAll('[data-zv-chip]').forEach(function(el){el.innerHTML='<span class="ob-zv-l">'+NZ+'</span><span class="ob-zv-s">'+(window.SLUNICKO_ZV_KRATCE||'Svátky')+'</span><span aria-hidden="true">→</span>';el.setAttribute('aria-label',NZ);el.hidden=false;});
     document.querySelectorAll('[data-zv-table] caption').forEach(function(c){c.textContent=NZ;});
     document.querySelectorAll('[data-zv-table]').forEach(function(t){t.hidden=false;var tb=t.querySelector('tbody');
-      up.forEach(function(z){var d=new Date(z.den+'T12:00:00'),tr=document.createElement('tr');tr.innerHTML='<td>'+dcz(d)+' '+z.nazev+'</td><td>'+(z.od?z.od.replace(/^0/,'')+' – '+z['do']:'zavřeno')+'</td>';if(z.den===iso(now))tr.className='today';tb.appendChild(tr);});});
+      var WD=['Ne','Po','Út','St','Čt','Pá','So'];up.forEach(function(z){var d=new Date(z.den+'T12:00:00'),tr=document.createElement('tr');tr.innerHTML='<td>'+WD[d.getDay()]+' '+dcz(d)+'<small>'+z.nazev+'</small></td><td'+(z.od?'':' class="is-closed"')+'>'+(z.od?z.od.replace(/^0/,'')+' – '+z['do']:'zavřeno')+'</td>';if(z.den===iso(now))tr.className='today';tb.appendChild(tr);});});
   }
   // Animace při posouvání (obsah je vidět i bez nich)
   var items=document.querySelectorAll('.reveal');
