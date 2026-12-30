@@ -806,6 +806,10 @@ setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-o
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Aktuality</p><h2>Novinky ze Sluníčka</h2></div><a class="link-arrow" href="clanky/">Všechny aktuality</a></div>
     <div class="art-grid">
+      <a class="art-card" href="clanky/permanentka-s-bonusem.html">
+        <img src="assets/img/permanentka-s-bonusem.jpg" alt="" loading="lazy" width="1600" height="900">
+        <span class="art-date">30. prosince 2026</span><h3>Do nového roku s permanentkou</h3><p>S permanentkou dostanete bonus až 40 %. Zaplatíte třeba 1 000 Kč a na opalování máte 1 200 Kč.</p><span class="art-more">Číst dál →</span>
+      </a>
       <a class="art-card" href="clanky/krasne-vanoce.html">
         <img src="assets/img/krasne-vanoce.jpg" alt="" loading="lazy" width="1600" height="900">
         <span class="art-date">23. prosince 2026</span><h3>Krásné Vánoce</h3><p>Přejeme vám klidné svátky a děkujeme, že k nám chodíte. Otevřeno máme zase od soboty 26. 12.</p><span class="art-more">Číst dál →</span>
@@ -817,10 +821,6 @@ setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-o
       <a class="art-card" href="clanky/darkovy-poukaz.html">
         <img src="assets/img/darkovy-poukaz.jpg" alt="" loading="lazy" width="1600" height="900">
         <span class="art-date">11. prosince 2026</span><h3>Dárek, který zahřeje</h3><p>Nevíte, co dát pod stromeček? Vánoční dárkový poukaz do Sluníčka v hodnotě 1 000, 2 500 nebo 4 000 Kč koupíte přímo u nás na recepci.</p><span class="art-more">Číst dál →</span>
-      </a>
-      <a class="art-card" href="clanky/novy-web.html">
-        <img src="assets/img/novy-web.jpg" alt="" loading="lazy" width="1600" height="900">
-        <span class="art-date">4. prosince 2026</span><h3>Máme nový web</h3><p>Otevírací doba, ceník všech solárií, tipy na opalování a jedním klepnutím zavolat nebo navigovat – všechno přehledně i v mobilu.</p><span class="art-more">Číst dál →</span>
       </a></div>
   </div>
 </section>
@@ -910,7 +910,7 @@ setInterval(function(){if(p||document.hidden)return;it[i].classList.remove('is-o
   if(!P.get('cas')&&!P.get('den')) setInterval(function(){now=new Date();render();},60000); // stav se mění i bez obnovení stránky
   if(!s.special){var row=document.querySelector('tr[data-row="'+(s.free?'free':'work')+'"]'); if(row) row.classList.add('today');}
   // nadcházející výjimky (21 dní dopředu; v ukázce vždy) -> pruh nahoře, štítek v liště, řádky v tabulce
-  var up=Z.filter(function(z){var d=new Date(z.den+'T12:00:00'),diff=(d-now)/864e5;return demo||(diff>-1&&diff<=21);});
+  var up=Z.filter(function(z){var d=new Date(z.den+'T12:00:00'),diff=(d-now)/864e5;return demo||(z.den>=iso(now)&&diff<=21);});
   if(up.length){
     var txt=up.map(function(z){var d=new Date(z.den+'T12:00:00');return dcz(d)+' '+(z.od?z.od.replace(/^0/,'')+'–'+z['do']:'zavřeno');}).join(' · ');
     document.querySelectorAll('[data-zv-strip]').forEach(function(el){var k='zv-'+up.map(function(z){return z.den;}).join();
